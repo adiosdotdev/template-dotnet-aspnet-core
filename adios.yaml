@@ -1,0 +1,12 @@
+runtime:
+  name: dotnet@10.0
+  health_path: /healthz
+  readiness_timeout_seconds: 180
+type: api
+scaffold_cmd: cp -rn /app/. /workspace/ && rm -f /workspace/adios.yaml
+dependency_cmd: dotnet restore AdiosAspNetCoreTemplate.csproj
+build_cmd: dotnet publish AdiosAspNetCoreTemplate.csproj -c Release --no-restore -o out
+start_cmd: dotnet out/AdiosAspNetCoreTemplate.dll --urls http://0.0.0.0:${PORT:-8080}
+port: 8080
+env:
+  PORT: "8080"
